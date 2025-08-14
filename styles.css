@@ -1,0 +1,140 @@
+/* 自定义全局样式 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 卡片悬停效果 */
+section {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮样式增强 */
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* 订阅项目样式 */
+.subscription-item {
+    background-color: #f9fafb;
+    border-left: 4px solid #3b82f6;
+    transition: all 0.2s ease;
+}
+
+.subscription-item:hover {
+    background-color: #f3f4f6;
+}
+
+/* 滚动条样式优化 */
+#subscription-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#subscription-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+#subscription-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+#subscription-list::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+/* 加载动画 */
+.loading {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 响应式优化 */
+@media (max-width: 768px) {
+    .grid-cols-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* 统计卡片样式 */
+.stats-card {
+    background: linear-gradient(145deg, #f0f0f0, #ffffff);
+    box-shadow: 4px 4px 8px #d1d1d1, -4px -4px 8px #ffffff;
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #ffffff;
+}
+
+/* 表单元素样式 */
+input:focus, select:focus {
+    transition: all 0.3s ease;
+}
+
+/* 标题样式 */
+h1, h2, h3 {
+    color: #1f2937;
+}
+
+/* 货币符号颜色 */
+.cny {
+    color: #3b82f6;
+}
+
+.twd {
+    color: #10b981;
+}
+
+/* 周期性标签样式 */
+.cycle-badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 9999px;
+    font-weight: 500;
+}
+
+.monthly {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+.quarterly {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.yearly {
+    background-color: #dcfce7;
+    color: #16a34a;
+}

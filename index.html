@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>订阅管理助手</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2">订阅管理助手</h1>
+            <p class="text-gray-600">轻松管理您的订阅服务并进行货币换算</p>
+        </header>
+
+        <main>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 订阅管理部分 -->
+                <section class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-list-alt text-blue-500 text-2xl mr-3"></i>
+                        <h2 class="text-xl font-semibold text-gray-800">订阅管理</h2>
+                    </div>
+                    <div id="subscription-form" class="mb-6">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="subscription-name">订阅名称</label>
+                            <input type="text" id="subscription-name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="例如：Netflix">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="subscription-amount">金额</label>
+                                <input type="number" id="subscription-amount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="例如：30">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="subscription-currency">货币</label>
+                                <select id="subscription-currency" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="CNY">人民币 (CNY)</option>
+                                    <option value="TWD">台幣 (TWD)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="subscription-cycle">周期</label>
+                            <select id="subscription-cycle" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="monthly">月付</option>
+                                <option value="quarterly">季度付</option>
+                                <option value="yearly">年付</option>
+                            </select>
+                        </div>
+                        <button id="add-subscription" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-300">
+                            添加订阅
+                        </button>
+                    </div>
+
+                    <div id="subscription-list" class="space-y-3 max-h-64 overflow-y-auto pr-2">
+                        <!-- 订阅列表将通过JavaScript动态生成 -->
+                        <div class="text-gray-500 text-center py-8">
+                            暂无订阅，请添加订阅
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 统计和换算部分 -->
+                <section class="bg-white rounded-xl shadow-md p-6">
+                    <div class="flex items-center mb-4">
+                        <i class="fa fa-bar-chart text-green-500 text-2xl mr-3"></i>
+                        <h2 class="text-xl font-semibold text-gray-800">统计与换算</h2>
+                    </div>
+
+                    <!-- 统计部分 -->
+                    <div class="mb-8">
+                        <h3 class="text-lg font-medium text-gray-700 mb-3">订阅统计</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                <p class="text-gray-600 mb-1">月付总额 (CNY)</p>
+                                <p id="monthly-total-cny" class="text-xl font-bold text-blue-500">¥0.00</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-4 text-center">
+                                <p class="text-gray-600 mb-1">月付总额 (TWD)</p>
+                                <p id="monthly-total-twd" class="text-xl font-bold text-green-500">NT$0.00</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 text-center">
+                            <p class="text-gray-600 mb-1">年度总额 (CNY)</p>
+                            <p id="yearly-total-cny" class="text-xl font-bold text-purple-500">¥0.00</p>
+                        </div>
+                    </div>
+
+                    <!-- 货币换算部分 -->
+                    <div>
+                        <h3 class="text-lg font-medium text-gray-700 mb-3">货币换算</h3>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="convert-amount">金额</label>
+                                <input type="number" id="convert-amount" value="100" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2" for="convert-from">从</label>
+                                <select id="convert-from" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                    <option value="CNY">人民币 (CNY)</option>
+                                    <option value="TWD">台幣 (TWD)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 mb-2" for="convert-to">换算为</label>
+                            <select id="convert-to" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="TWD">台幣 (TWD)</option>
+                                <option value="CNY">人民币 (CNY)</option>
+                            </select>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 text-center mb-4">
+                            <p class="text-gray-600 mb-1">汇率</p>
+                            <p id="exchange-rate" class="text-lg font-medium text-gray-800">1 CNY = 4.4 TWD (示例)</p>
+                        </div>
+                        <button id="convert-button" class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-300">
+                            换算
+                        </button>
+                        <div id="conversion-result" class="mt-4 text-center text-lg font-medium text-gray-800 hidden">
+                            换算结果将显示在这里
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer class="mt-12 text-center text-gray-500 text-sm">
+            <p>订阅管理助手 © 2023 | 为住在广州的台湾用户设计</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
